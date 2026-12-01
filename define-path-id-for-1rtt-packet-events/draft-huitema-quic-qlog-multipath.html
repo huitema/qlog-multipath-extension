@@ -1509,10 +1509,8 @@ path 0. Later the client abandons path 1 at the application's request.<a href="#
       </h2>
 <p id="section-6-1">A packet event <span class="bcp14">MUST</span> omit the top-level <code>path_id</code> until the logging endpoint
 has both sent and received the <code>initial_max_path_id</code> transport parameter
-on this connection
-(<span><a href="https://rfc-editor.org/rfc/rfc10069#section-2" class="relref">Section 2</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>). After this exchange, a server logs
-<code>path_id</code> 0 for a 1-RTT packet it sends on the initial path, even if its
-TLS handshake is still in progress. Packet events for types other than
+on this connection (<span><a href="https://rfc-editor.org/rfc/rfc10069#section-2" class="relref">Section 2</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>).
+Packet events for types other than
 1-RTT, 0-RTT, Initial, and Handshake (e.g., Retry) <span class="bcp14">MUST</span> omit the field.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-2">Subject to the packet-event rules in this section, implementations <span class="bcp14">MUST</span>
 include <code>path_id</code> when an event describes one known path, including path 0.
