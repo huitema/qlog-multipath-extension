@@ -285,6 +285,8 @@ it MUST omit the top-level `path_id` from every event. During this exchange,
 `quic:parameters_set` can record the advertised value in `data.initial_max_path_id`,
 as described in {{mp-parameters}}.
 
+After the support for multiple path is negotiated, packet events for 1 RTT
+packets MUST include the `path_id`.
 Packet events for types other than 1-RTT (e.g., 0-RTT, Initial,
 Handshake, Retry, and Version Negotiation) MUST omit the field.
 
