@@ -288,8 +288,9 @@ as described in {{mp-parameters}}.
 Packet events for types other than 1-RTT (e.g., 0-RTT, Initial,
 Handshake, Retry, and Version Negotiation) MUST omit the field.
 
-For non-packet events, implementations MUST include `path_id` when the
-event describes a single known path, including path 0.
+Once multipath support has been negotiated, implementations MUST include
+`path_id` in a non-packet event that describes a single known path,
+including path 0.
 They MUST omit the field for connection-wide events or when the path is unknown.
 
 An omitted `path_id` does not imply path 0. An implementation MAY
