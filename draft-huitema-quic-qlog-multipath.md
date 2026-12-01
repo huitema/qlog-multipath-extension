@@ -279,12 +279,23 @@ path 0. Later the client abandons path 1 at the application's request.
 
 # Add a Path ID to existing QUIC events {#add-path-id}
 
-When a QUIC event describes an operation or state for one known path,
-implementations MUST include `path_id`, including when its value is 0.
-(The `path_id` field is defined in {{path-id-def}}.)
-Implementations
-MUST omit the field when the event is connection-wide or when the associated
-Path ID is not known. Omission does not mean path 0. An implementation MAY
+Until the logging endpoint has both sent and received the `initial_max_path_id`
+transport parameter on this connection ({{Section 2 of QUIC-MULTIPATH}}),
+it MUST omit the top-level `path_id` from every event. During this exchange,
+`quic:parameters_set` can record the advertised value in `data.initial_max_path_id`,
+as described in {{mp-parameters}}.
+
+After the support for multiple path is negotiated, packet events for 1 RTT
+packets MUST include the `path_id`.
+Packet events for types other than 1-RTT (e.g., 0-RTT, Initial,
+Handshake, Retry, and Version Negotiation) MUST omit the field.
+
+Once multipath support has been negotiated, implementations MUST include
+`path_id` in a non-packet event that describes a single known path,
+including path 0.
+They MUST omit the field for connection-wide events or when the path is unknown.
+
+An omitted `path_id` does not imply path 0. An implementation MAY
 place `path_id` in `common_fields` only when the same value applies to every
 event in that trace, following the common-field rules in {{QLOG-MAIN}}.
 
@@ -312,12 +323,11 @@ when the stated path context is known:
 | `migration_state_updated` | Path being migrated. Its Path ID remains the same as the tuple changes during migration. |
 | `frames_parsed`, `frames_created` | Path associated with the packet or packets. Implementations MUST split an event if its packet numbers span different paths. Omit `path_id` for frames created before a path is selected. |
 
-Path-management events defined by this document MUST include `path_id` when
-they refer to one path. For a frame whose RFC 10069 definition contains a
-Path ID, the frame's `data` representation MUST also retain that frame field;
-the event-level `path_id` does not replace it. For other QUIC events,
-implementations MUST include `path_id` when they describe a single known
-path, and MUST omit it when they are connection-wide or the path is unknown.
+A path-management event identifies the affected path in its event header.
+For example, an endpoint that abandons path 1 logs `quic:path_abandoned`
+with `path_id` 1. If it later sends the PATH_ABANDON frame on path 0,
+the `quic:packet_sent` event has `path_id` 0 and the frame object has
+`path_id` 1.
 
 The field is outside `data`, so existing QUIC event data definitions do not
 need to be copied or redefined for each event. The table above specifies the
@@ -358,8 +368,6 @@ The server logs one receive event.
 
 The server's receive event matches the client's send event for `(1, 42)`.
 The client's loss event matches its send event for `(0, 42)`.
-
-The `path_id` is set to 0 for Initial, Handshake, 0-RTT, and Retry packet events.
 
 ## Cross-path retransmission {#cross-path-retransmission}
 
