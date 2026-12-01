@@ -1050,11 +1050,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">qlog-multipath</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Huitema, et al.</td>
-<td class="center">Expires 29 May 2027</td>
+<td class="center">Expires 4 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1067,12 +1067,12 @@ svg {
 <dd class="internet-draft">draft-huitema-quic-qlog-multipath-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-25" class="published">25 November 2026</time>
+<time datetime="2026-12-01" class="published">1 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-29">29 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-04">4 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1137,7 +1137,7 @@ of new frames introduced in RFC 10069.<a href="#section-abstract-1" class="pilcr
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 29 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 4 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1610,10 +1610,11 @@ when the stated path context is known:<a href="#section-6-4" class="pilcrow">¶<
           </tr>
         </tbody>
       </table>
-<p id="section-6-6">Path-management events defined by this document <span class="bcp14">MUST</span> include <code>path_id</code> when
-they refer to one path. For a frame whose RFC 10069 definition contains a
-Path ID, the frame's <code>data</code> representation <span class="bcp14">MUST</span> also retain that frame field;
-the event-level <code>path_id</code> does not replace it.<a href="#section-6-6" class="pilcrow">¶</a></p>
+<p id="section-6-6">A path-management event identifies the affected path in its event header.
+For example, an endpoint that abandons path 1 logs <code>quic:path_abandoned</code>
+with <code>path_id</code> 1. If it later sends the PATH_ABANDON frame on path 0,
+the <code>quic:packet_sent</code> event has <code>path_id</code> 0 and the frame object has
+<code>path_id</code> 1.<a href="#section-6-6" class="pilcrow">¶</a></p>
 <p id="section-6-7">The field is outside <code>data</code>, so existing QUIC event data definitions do not
 need to be copied or redefined for each event. The table above specifies the
 event-by-event semantics and applicability of the common field.
@@ -1624,11 +1625,9 @@ defines the frame encodings.<a href="#section-6-7" class="pilcrow">¶</a></p>
         <h3 id="name-correlating-1-rtt-packet-ev">
 <a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-correlating-1-rtt-packet-ev" class="section-name selfRef">Correlating 1-RTT packet events across paths</a>
         </h3>
-<p id="section-6.1-1">Once the logging endpoint knows that multipath support has been negotiated
-as described in <span><a href="https://rfc-editor.org/rfc/rfc10069#section-2" class="relref">Section 2</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>, every event that identifies
-a specific 1-RTT packet <span class="bcp14">MUST</span> carry its event-level <code>path_id</code>, including
-on path 0. To match 1-RTT events within one connection and sending
-direction, use (<code>path_id</code>, <code>packet_number</code>) (<span><a href="https://rfc-editor.org/rfc/rfc10069#section-1" class="relref">Section 1</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>).<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-1">Within a connection and sending direction, use the pair (<code>path_id</code>,
+<code>packet_number</code>) to correlate 1-RTT packet events that carry a Path ID
+(<span><a href="https://rfc-editor.org/rfc/rfc10069#section-1" class="relref">Section 1</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>).<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 <p id="section-6.1-2">The client logs two sends and one loss.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-6.1-3">
 <pre>
