@@ -1507,16 +1507,16 @@ path 0. Later the client abandons path 1 at the application's request.<a href="#
       <h2 id="name-add-a-path-id-to-existing-q">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-add-a-path-id-to-existing-q" class="section-name selfRef">Add a Path ID to existing QUIC events</a>
       </h2>
-<p id="section-6-1">A packet event <span class="bcp14">MUST</span> omit the top-level <code>path_id</code> unless it describes
-1-RTT packets and the logging endpoint has both sent and received the
-<code>initial_max_path_id</code> transport parameter on this connection
+<p id="section-6-1">A packet event <span class="bcp14">MUST</span> omit the top-level <code>path_id</code> until the logging endpoint
+has both sent and received the <code>initial_max_path_id</code> transport parameter
+on this connection
 (<span><a href="https://rfc-editor.org/rfc/rfc10069#section-2" class="relref">Section 2</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>). After this exchange, a server logs
 <code>path_id</code> 0 for a 1-RTT packet it sends on the initial path, even if its
-TLS handshake is still in progress. Initial, Handshake, 0-RTT, and Retry
-packet events omit the field.<a href="#section-6-1" class="pilcrow">¶</a></p>
-<p id="section-6-2">Subject to this rule, implementations <span class="bcp14">MUST</span> include <code>path_id</code> when an
-event describes one known path, including path 0. They <span class="bcp14">MUST</span> omit the field
-for connection-wide events or when the path is unknown.
+TLS handshake is still in progress. Packet events for types other than
+1-RTT, 0-RTT, Initial, and Handshake (e.g., Retry) <span class="bcp14">MUST</span> omit the field.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">Subject to the packet-event rules in this section, implementations <span class="bcp14">MUST</span>
+include <code>path_id</code> when an event describes one known path, including path 0.
+They <span class="bcp14">MUST</span> omit the field for connection-wide events or when the path is unknown.
 Omission does not mean path 0. An implementation <span class="bcp14">MAY</span>
 place <code>path_id</code> in <code>common_fields</code> only when the same value applies to every
 event in that trace, following the common-field rules in <span>[<a href="#QLOG-MAIN" class="cite xref">QLOG-MAIN</a>]</span>.<a href="#section-6-2" class="pilcrow">¶</a></p>
@@ -1625,11 +1625,15 @@ defines the frame encodings.<a href="#section-6-7" class="pilcrow">¶</a></p>
         <h3 id="name-correlating-1-rtt-packet-ev">
 <a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-correlating-1-rtt-packet-ev" class="section-name selfRef">Correlating 1-RTT packet events across paths</a>
         </h3>
-<p id="section-6.1-1">Within a connection and sending direction, use the pair (<code>path_id</code>,
-<code>packet_number</code>) to correlate 1-RTT packet events that carry a Path ID
-(<span><a href="https://rfc-editor.org/rfc/rfc10069#section-1" class="relref">Section 1</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>).<a href="#section-6.1-1" class="pilcrow">¶</a></p>
-<p id="section-6.1-2">The client logs two sends and one loss.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-6.1-3">
+<p id="section-6.1-1">Once multipath support has been negotiated (<span><a href="https://rfc-editor.org/rfc/rfc10069#section-2" class="relref">Section 2</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>),
+endpoints include <code>path_id</code> in 1-RTT packet events and <span class="bcp14">SHOULD NOT</span> include
+it in 0-RTT, Initial, or Handshake packet events.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-2">Every event that identifies a specific 1-RTT packet <span class="bcp14">MUST</span> carry its
+event-level <code>path_id</code>, even on path 0. For the packet number spaces
+in <span><a href="https://rfc-editor.org/rfc/rfc10069#section-1" class="relref">Section 1</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>, match 1-RTT events by
+(<code>path_id</code>, <code>packet_number</code>) within one connection and sending direction.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
+<p id="section-6.1-3">The client logs two sends and one loss.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-6.1-4">
 <pre>
 [
   { "time": 10.0, "name": "quic:packet_sent", "path_id": 0,
@@ -1642,18 +1646,18 @@ defines the frame encodings.<a href="#section-6-7" class="pilcrow">¶</a></p>
     "data": { "header": {
       "packet_type": "1RTT", "packet_number": 42 } } }
 ]
-</pre><a href="#section-6.1-3" class="pilcrow">¶</a>
+</pre><a href="#section-6.1-4" class="pilcrow">¶</a>
 </div>
-<p id="section-6.1-4">The server logs one receive event.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-6.1-5">
+<p id="section-6.1-5">The server logs one receive event.<a href="#section-6.1-5" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-6.1-6">
 <pre>
 { "time": 25.0, "name": "quic:packet_received", "path_id": 1,
   "data": { "header": {
     "packet_type": "1RTT", "packet_number": 42 } } }
-</pre><a href="#section-6.1-5" class="pilcrow">¶</a>
+</pre><a href="#section-6.1-6" class="pilcrow">¶</a>
 </div>
-<p id="section-6.1-6">The server's receive event matches the client's send event for <code>(1, 42)</code>.
-The client's loss event matches its send event for <code>(0, 42)</code>.<a href="#section-6.1-6" class="pilcrow">¶</a></p>
+<p id="section-6.1-7">The server's receive event matches the client's send event for <code>(1, 42)</code>.
+The client's loss event matches its send event for <code>(0, 42)</code>.<a href="#section-6.1-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="cross-path-retransmission">
