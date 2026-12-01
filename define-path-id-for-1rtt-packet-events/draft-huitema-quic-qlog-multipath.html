@@ -1514,8 +1514,9 @@ it <span class="bcp14">MUST</span> omit the top-level <code>path_id</code> from 
 as described in <a href="#mp-parameters" class="auto internal xref">Section 7</a>.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-2">Packet events for types other than 1-RTT (e.g., 0-RTT, Initial,
 Handshake, Retry, and Version Negotiation) <span class="bcp14">MUST</span> omit the field.<a href="#section-6-2" class="pilcrow">¶</a></p>
-<p id="section-6-3">For non-packet events, implementations <span class="bcp14">MUST</span> include <code>path_id</code> when the
-event describes a single known path, including path 0.
+<p id="section-6-3">Once multipath support has been negotiated, implementations <span class="bcp14">MUST</span> include
+<code>path_id</code> in a non-packet event that describes a single known path,
+including path 0.
 They <span class="bcp14">MUST</span> omit the field for connection-wide events or when the path is unknown.<a href="#section-6-3" class="pilcrow">¶</a></p>
 <p id="section-6-4">An omitted <code>path_id</code> does not imply path 0. An implementation <span class="bcp14">MAY</span>
 place <code>path_id</code> in <code>common_fields</code> only when the same value applies to every
