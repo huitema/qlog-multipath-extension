@@ -285,10 +285,11 @@ on this connection ({{Section 2 of QUIC-MULTIPATH}}).
 Packet events for types other than
 1-RTT (e.g., 0-RTT, Initial, Handshake, and Retry) MUST omit the field.
 
-Subject to the packet-event rules in this section, implementations MUST
-include `path_id` when an event describes one known path, including path 0.
+For non-packet events, implementations MUST include `path_id` when the
+event describes a single known path, including path 0.
 They MUST omit the field for connection-wide events or when the path is unknown.
-Omission does not mean path 0. An implementation MAY
+
+An omitted `path_id` does not imply path 0. An implementation MAY
 place `path_id` in `common_fields` only when the same value applies to every
 event in that trace, following the common-field rules in {{QLOG-MAIN}}.
 
