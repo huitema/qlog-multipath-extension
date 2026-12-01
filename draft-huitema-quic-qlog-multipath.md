@@ -283,7 +283,7 @@ A packet event MUST omit the top-level `path_id` until the logging endpoint
 has both sent and received the `initial_max_path_id` transport parameter
 on this connection ({{Section 2 of QUIC-MULTIPATH}}).
 Packet events for types other than
-1-RTT, 0-RTT, Initial, and Handshake (e.g., Retry) MUST omit the field.
+1-RTT (e.g., 0-RTT, Initial, Handshake, and Retry) MUST omit the field.
 
 Subject to the packet-event rules in this section, implementations MUST
 include `path_id` when an event describes one known path, including path 0.
@@ -331,7 +331,7 @@ defines the frame encodings.
 ## Correlating 1-RTT packet events across paths
 
 Once multipath support has been negotiated ({{Section 2 of QUIC-MULTIPATH}}),
-endpoints include `path_id` in 1-RTT packet events and SHOULD NOT include
+endpoints include `path_id` in 1-RTT packet events and MUST NOT include
 it in 0-RTT, Initial, or Handshake packet events.
 
 Every event that identifies a specific 1-RTT packet MUST carry its
