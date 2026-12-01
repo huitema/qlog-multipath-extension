@@ -281,10 +281,8 @@ path 0. Later the client abandons path 1 at the application's request.
 
 A packet event MUST omit the top-level `path_id` until the logging endpoint
 has both sent and received the `initial_max_path_id` transport parameter
-on this connection
-({{Section 2 of QUIC-MULTIPATH}}). After this exchange, a server logs
-`path_id` 0 for a 1-RTT packet it sends on the initial path, even if its
-TLS handshake is still in progress. Packet events for types other than
+on this connection ({{Section 2 of QUIC-MULTIPATH}}).
+Packet events for types other than
 1-RTT, 0-RTT, Initial, and Handshake (e.g., Retry) MUST omit the field.
 
 Subject to the packet-event rules in this section, implementations MUST
