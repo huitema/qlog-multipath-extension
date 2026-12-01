@@ -302,8 +302,10 @@ Table of Contents
    advertised value in data.initial_max_path_id, as described in
    Section 7.
 
-   Packet events for types other than 1-RTT (e.g., 0-RTT, Initial,
-   Handshake, Retry, and Version Negotiation) MUST omit the field.
+   After the support for multiple path is negotiated, packet events for
+   1 RTT packets MUST include the path_id.  Packet events for types
+   other than 1-RTT (e.g., 0-RTT, Initial, Handshake, Retry, and Version
+   Negotiation) MUST omit the field.
 
    Once multipath support has been negotiated, implementations MUST
    include path_id in a non-packet event that describes a single known

@@ -1512,7 +1512,9 @@ transport parameter on this connection (<span><a href="https://rfc-editor.org/rf
 it <span class="bcp14">MUST</span> omit the top-level <code>path_id</code> from every event. During this exchange,
 <code>quic:parameters_set</code> can record the advertised value in <code>data.initial_max_path_id</code>,
 as described in <a href="#mp-parameters" class="auto internal xref">Section 7</a>.<a href="#section-6-1" class="pilcrow">¶</a></p>
-<p id="section-6-2">Packet events for types other than 1-RTT (e.g., 0-RTT, Initial,
+<p id="section-6-2">After the support for multiple path is negotiated, packet events for 1 RTT
+packets <span class="bcp14">MUST</span> include the <code>path_id</code>.
+Packet events for types other than 1-RTT (e.g., 0-RTT, Initial,
 Handshake, Retry, and Version Negotiation) <span class="bcp14">MUST</span> omit the field.<a href="#section-6-2" class="pilcrow">¶</a></p>
 <p id="section-6-3">Once multipath support has been negotiated, implementations <span class="bcp14">MUST</span> include
 <code>path_id</code> in a non-packet event that describes a single known path,
