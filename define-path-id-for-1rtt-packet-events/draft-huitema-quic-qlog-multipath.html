@@ -1623,15 +1623,12 @@ defines the frame encodings.<a href="#section-6-7" class="pilcrow">¶</a></p>
         <h3 id="name-correlating-1-rtt-packet-ev">
 <a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-correlating-1-rtt-packet-ev" class="section-name selfRef">Correlating 1-RTT packet events across paths</a>
         </h3>
-<p id="section-6.1-1">Once multipath support has been negotiated (<span><a href="https://rfc-editor.org/rfc/rfc10069#section-2" class="relref">Section 2</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>),
-endpoints include <code>path_id</code> in 1-RTT packet events and <span class="bcp14">MUST NOT</span> include
-it in 0-RTT, Initial, or Handshake packet events.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
-<p id="section-6.1-2">Every event that identifies a specific 1-RTT packet <span class="bcp14">MUST</span> carry its
+<p id="section-6.1-1">Every event that identifies a specific 1-RTT packet <span class="bcp14">MUST</span> carry its
 event-level <code>path_id</code>, even on path 0. For the packet number spaces
 in <span><a href="https://rfc-editor.org/rfc/rfc10069#section-1" class="relref">Section 1</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>, match 1-RTT events by
-(<code>path_id</code>, <code>packet_number</code>) within one connection and sending direction.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
-<p id="section-6.1-3">The client logs two sends and one loss.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-6.1-4">
+(<code>path_id</code>, <code>packet_number</code>) within one connection and sending direction.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-2">The client logs two sends and one loss.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-6.1-3">
 <pre>
 [
   { "time": 10.0, "name": "quic:packet_sent", "path_id": 0,
@@ -1644,18 +1641,18 @@ in <span><a href="https://rfc-editor.org/rfc/rfc10069#section-1" class="relref">
     "data": { "header": {
       "packet_type": "1RTT", "packet_number": 42 } } }
 ]
-</pre><a href="#section-6.1-4" class="pilcrow">¶</a>
+</pre><a href="#section-6.1-3" class="pilcrow">¶</a>
 </div>
-<p id="section-6.1-5">The server logs one receive event.<a href="#section-6.1-5" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-6.1-6">
+<p id="section-6.1-4">The server logs one receive event.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-6.1-5">
 <pre>
 { "time": 25.0, "name": "quic:packet_received", "path_id": 1,
   "data": { "header": {
     "packet_type": "1RTT", "packet_number": 42 } } }
-</pre><a href="#section-6.1-6" class="pilcrow">¶</a>
+</pre><a href="#section-6.1-5" class="pilcrow">¶</a>
 </div>
-<p id="section-6.1-7">The server's receive event matches the client's send event for <code>(1, 42)</code>.
-The client's loss event matches its send event for <code>(0, 42)</code>.<a href="#section-6.1-7" class="pilcrow">¶</a></p>
+<p id="section-6.1-6">The server's receive event matches the client's send event for <code>(1, 42)</code>.
+The client's loss event matches its send event for <code>(0, 42)</code>.<a href="#section-6.1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="cross-path-retransmission">
