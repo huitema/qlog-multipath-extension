@@ -279,9 +279,12 @@ path 0. Later the client abandons path 1 at the application's request.
 
 # Add a Path ID to existing QUIC events {#add-path-id}
 
-A packet event MUST omit the top-level `path_id` until the logging endpoint
-has both sent and received the `initial_max_path_id` transport parameter
-on this connection ({{Section 2 of QUIC-MULTIPATH}}).
+Until the logging endpoint has both sent and received the `initial_max_path_id`
+transport parameter on this connection ({{Section 2 of QUIC-MULTIPATH}}),
+it MUST omit the top-level `path_id` from every event. During this exchange,
+`quic:parameters_set` can record the advertised value in `data.initial_max_path_id`,
+as described in {{mp-parameters}}.
+
 Packet events for types other than
 1-RTT (e.g., 0-RTT, Initial, Handshake, and Retry) MUST omit the field.
 
