@@ -303,7 +303,7 @@ Table of Contents
    Section 7.
 
    Packet events for types other than 1-RTT (e.g., 0-RTT, Initial,
-   Handshake, and Retry) MUST omit the field.
+   Handshake, Retry, and Version Negotiation) MUST omit the field.
 
    For non-packet events, implementations MUST include path_id when the
    event describes a single known path, including path 0.  They MUST
