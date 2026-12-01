@@ -295,11 +295,15 @@ Table of Contents
 
 6.  Add a Path ID to existing QUIC events
 
-   A packet event MUST omit the top-level path_id until the logging
-   endpoint has both sent and received the initial_max_path_id transport
-   parameter on this connection (Section 2 of [QUIC-MULTIPATH]).  Packet
-   events for types other than 1-RTT (e.g., 0-RTT, Initial, Handshake,
-   and Retry) MUST omit the field.
+   Until the logging endpoint has both sent and received the
+   initial_max_path_id transport parameter on this connection (Section 2
+   of [QUIC-MULTIPATH]), it MUST omit the top-level path_id from every
+   event.  During this exchange, quic:parameters_set can record the
+   advertised value in data.initial_max_path_id, as described in
+   Section 7.
+
+   Packet events for types other than 1-RTT (e.g., 0-RTT, Initial,
+   Handshake, and Retry) MUST omit the field.
 
    For non-packet events, implementations MUST include path_id when the
    event describes a single known path, including path 0.  They MUST
