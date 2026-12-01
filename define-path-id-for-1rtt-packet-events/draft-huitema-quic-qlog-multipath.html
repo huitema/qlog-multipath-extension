@@ -1511,7 +1511,7 @@ path 0. Later the client abandons path 1 at the application's request.<a href="#
 has both sent and received the <code>initial_max_path_id</code> transport parameter
 on this connection (<span><a href="https://rfc-editor.org/rfc/rfc10069#section-2" class="relref">Section 2</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>).
 Packet events for types other than
-1-RTT, 0-RTT, Initial, and Handshake (e.g., Retry) <span class="bcp14">MUST</span> omit the field.<a href="#section-6-1" class="pilcrow">¶</a></p>
+1-RTT (e.g., 0-RTT, Initial, Handshake, and Retry) <span class="bcp14">MUST</span> omit the field.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-2">Subject to the packet-event rules in this section, implementations <span class="bcp14">MUST</span>
 include <code>path_id</code> when an event describes one known path, including path 0.
 They <span class="bcp14">MUST</span> omit the field for connection-wide events or when the path is unknown.
@@ -1624,7 +1624,7 @@ defines the frame encodings.<a href="#section-6-7" class="pilcrow">¶</a></p>
 <a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-correlating-1-rtt-packet-ev" class="section-name selfRef">Correlating 1-RTT packet events across paths</a>
         </h3>
 <p id="section-6.1-1">Once multipath support has been negotiated (<span><a href="https://rfc-editor.org/rfc/rfc10069#section-2" class="relref">Section 2</a> of [<a href="#QUIC-MULTIPATH" class="cite xref">QUIC-MULTIPATH</a>]</span>),
-endpoints include <code>path_id</code> in 1-RTT packet events and <span class="bcp14">SHOULD NOT</span> include
+endpoints include <code>path_id</code> in 1-RTT packet events and <span class="bcp14">MUST NOT</span> include
 it in 0-RTT, Initial, or Handshake packet events.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 <p id="section-6.1-2">Every event that identifies a specific 1-RTT packet <span class="bcp14">MUST</span> carry its
 event-level <code>path_id</code>, even on path 0. For the packet number spaces
