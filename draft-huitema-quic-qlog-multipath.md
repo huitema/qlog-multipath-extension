@@ -279,17 +279,17 @@ path 0. Later the client abandons path 1 at the application's request.
 
 # Add a Path ID to existing QUIC events {#add-path-id}
 
-A packet event MUST omit the top-level `path_id` unless it describes
-1-RTT packets and the logging endpoint has both sent and received the
-`initial_max_path_id` transport parameter on this connection
+A packet event MUST omit the top-level `path_id` until the logging endpoint
+has both sent and received the `initial_max_path_id` transport parameter
+on this connection
 ({{Section 2 of QUIC-MULTIPATH}}). After this exchange, a server logs
 `path_id` 0 for a 1-RTT packet it sends on the initial path, even if its
-TLS handshake is still in progress. Initial, Handshake, 0-RTT, and Retry
-packet events omit the field.
+TLS handshake is still in progress. Packet events for types other than
+1-RTT, 0-RTT, Initial, and Handshake (e.g., Retry) MUST omit the field.
 
-Subject to this rule, implementations MUST include `path_id` when an
-event describes one known path, including path 0. They MUST omit the field
-for connection-wide events or when the path is unknown.
+Subject to the packet-event rules in this section, implementations MUST
+include `path_id` when an event describes one known path, including path 0.
+They MUST omit the field for connection-wide events or when the path is unknown.
 Omission does not mean path 0. An implementation MAY
 place `path_id` in `common_fields` only when the same value applies to every
 event in that trace, following the common-field rules in {{QLOG-MAIN}}.
@@ -332,9 +332,14 @@ defines the frame encodings.
 
 ## Correlating 1-RTT packet events across paths
 
-Within a connection and sending direction, use the pair (`path_id`,
-`packet_number`) to correlate 1-RTT packet events that carry a Path ID
-({{Section 1 of QUIC-MULTIPATH}}).
+Once multipath support has been negotiated ({{Section 2 of QUIC-MULTIPATH}}),
+endpoints include `path_id` in 1-RTT packet events and SHOULD NOT include
+it in 0-RTT, Initial, or Handshake packet events.
+
+Every event that identifies a specific 1-RTT packet MUST carry its
+event-level `path_id`, even on path 0. For the packet number spaces
+in {{Section 1 of QUIC-MULTIPATH}}, match 1-RTT events by
+(`path_id`, `packet_number`) within one connection and sending direction.
 
 The client logs two sends and one loss.
 
