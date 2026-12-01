@@ -318,10 +318,11 @@ when the stated path context is known:
 | `migration_state_updated` | Path being migrated. Its Path ID remains the same as the tuple changes during migration. |
 | `frames_parsed`, `frames_created` | Path associated with the packet or packets. Implementations MUST split an event if its packet numbers span different paths. Omit `path_id` for frames created before a path is selected. |
 
-Path-management events defined by this document MUST include `path_id` when
-they refer to one path. For a frame whose RFC 10069 definition contains a
-Path ID, the frame's `data` representation MUST also retain that frame field;
-the event-level `path_id` does not replace it.
+A path-management event identifies the affected path in its event header.
+For example, an endpoint that abandons path 1 logs `quic:path_abandoned`
+with `path_id` 1. If it later sends the PATH_ABANDON frame on path 0,
+the `quic:packet_sent` event has `path_id` 0 and the frame object has
+`path_id` 1.
 
 The field is outside `data`, so existing QUIC event data definitions do not
 need to be copied or redefined for each event. The table above specifies the
@@ -331,11 +332,9 @@ defines the frame encodings.
 
 ## Correlating 1-RTT packet events across paths
 
-Once the logging endpoint knows that multipath support has been negotiated
-as described in {{Section 2 of QUIC-MULTIPATH}}, every event that identifies
-a specific 1-RTT packet MUST carry its event-level `path_id`, including
-on path 0. To match 1-RTT events within one connection and sending
-direction, use (`path_id`, `packet_number`) ({{Section 1 of QUIC-MULTIPATH}}).
+Within a connection and sending direction, use the pair (`path_id`,
+`packet_number`) to correlate 1-RTT packet events that carry a Path ID
+({{Section 1 of QUIC-MULTIPATH}}).
 
 The client logs two sends and one loss.
 
