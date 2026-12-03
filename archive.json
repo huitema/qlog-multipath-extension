@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T00:08:50.893181+00:00",
+  "timestamp": "2026-12-03T00:12:20.864515+00:00",
   "repo": "huitema/qlog-multipath-extension",
   "labels": [
     {
@@ -447,15 +447,15 @@
       "id": "I_kwDOVzZa388AAAABh9ln-Q",
       "title": "Draft text that could be shortened by citing RFC 10069",
       "url": "https://github.com/huitema/qlog-multipath-extension/issues/34",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "Yanmei-Liu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Could we shorten these four passages by citing RFC 10069?\n\n| Topic | Draft lines and current wording | RFC 10069 | Suggested edit |\n| --- | --- | --- | --- |\n| Path ID allocation | [L158\u2013160](https://github.com/huitema/qlog-multipath-extension/blob/1c9b34bb99fece5ae6be5b618f811808ec8ac817/draft-huitema-quic-qlog-multipath.md#L158-L160) It is scoped to the QUIC connection, is shared by both directions, starts at 0 for the initial path, increases monotonically, and is not reused. | [\u00a71](https://www.rfc-editor.org/rfc/rfc10069.html#section-1) | Keep the connection scope at line 154 and cite \u00a71 for allocation and reuse. |\n| Path ID range | [L154\u2013156](https://github.com/huitema/qlog-multipath-extension/blob/1c9b34bb99fece5ae6be5b618f811808ec8ac817/draft-huitema-quic-qlog-multipath.md#L154-L156) It is an unsigned 32-bit integer in the range 0 to 4294967295 inclusive ({{Section 2.1 of QUIC-MULTIPATH}}).<br>[L160\u2013161](https://github.com/huitema/qlog-multipath-extension/blob/1c9b34bb99fece5ae6be5b618f811808ec8ac817/draft-huitema-quic-qlog-multipath.md#L160-L161) The range is 0..2^32-1, inclusive. The field is unsigned: negative values are invalid.<br>[L407\u2013408](https://github.com/huitema/qlog-multipath-extension/blob/1c9b34bb99fece5ae6be5b618f811808ec8ac817/draft-huitema-quic-qlog-multipath.md#L407-L408) Path IDs and path ID limits are unsigned 32-bit values. | [\u00a72.1](https://www.rfc-editor.org/rfc/rfc10069.html#section-2.1), [\u00a74.6](https://www.rfc-editor.org/rfc/rfc10069.html#section-4.6) | State the range once next to the `uint32` definition. Drop the two repetitions and keep the instruction to log decoded values. |\n| Path usage preference | [L244\u2013246](https://github.com/huitema/qlog-multipath-extension/blob/1c9b34bb99fece5ae6be5b618f811808ec8ac817/draft-huitema-quic-qlog-multipath.md#L244-L246) Each endpoint expresses its own preference for how its peer should use the path ({{Section 3.3 of QUIC-MULTIPATH}}). A sender can choose how to schedule packets independently of the advertised preference. | [\u00a73.3](https://www.rfc-editor.org/rfc/rfc10069.html#section-3.3) | Cite \u00a73.3 where `initiator` identifies whose preference changed (lines 241\u2013243), then drop these two sentences. |\n| PATH_STATUS sequence numbers | [L472\u2013473](https://github.com/huitema/qlog-multipath-extension/blob/1c9b34bb99fece5ae6be5b618f811808ec8ac817/draft-huitema-quic-qlog-multipath.md#L472-L473) Both use the same per-path status sequence number space ({{Section 4.3 of QUIC-MULTIPATH}}). | [\u00a74.3](https://www.rfc-editor.org/rfc/rfc10069.html#section-4.3) | Drop the shared sequence space explanation. Attach the citation to the next sentence, which explains that the frame log records the sequence number even for an ignored advertisement. |\n\nWould any of these edits make a trace harder to interpret? We can prepare a PR once we agree here.\n",
       "createdAt": "2026-11-24T03:45:45Z",
-      "updatedAt": "2026-11-25T05:16:12Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-01T13:11:32Z",
+      "closedAt": "2026-12-01T13:11:32Z",
       "comments": [
         {
           "author": "huitema",
@@ -470,6 +470,13 @@
           "body": "I bring #38 and #40 to fix this issue. \nAbout #39, I'm not sure we really need it. @huitema would you like to explain more about the benefits of adding a new PATH_ID type here?",
           "createdAt": "2026-11-25T05:16:12Z",
           "updatedAt": "2026-11-25T05:16:12Z"
+        },
+        {
+          "author": "Yanmei-Liu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "With #38 and #40 merged, this issue could be closed. We could reopen it at anytime if we need.",
+          "createdAt": "2026-12-01T13:11:32Z",
+          "updatedAt": "2026-12-01T13:11:32Z"
         }
       ]
     },
@@ -3009,25 +3016,35 @@
       "id": "PR_kwDOVzZa388AAAABRvZ1AA",
       "title": "Limit packet event path IDs to negotiated 1-RTT traffic",
       "url": "https://github.com/huitema/qlog-multipath-extension/pull/40",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "Yanmei-Liu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
-      "body": "Require packet events to omit the top-level `path_id` until the logging endpoint has both sent and received the `initial_max_path_id` transport parameter on this connection. After this exchange, a packet event uses the field only for 1-RTT packets, including those the server sends on path 0 before its TLS handshake completes. [RFC 10069, Section 2](https://www.rfc-editor.org/rfc/rfc10069.html#section-2)\n\nReplace the instruction to log path 0 for Initial, Handshake, 0-RTT, and Retry packet events. The rule applies to the packet event header. Path-management events and path IDs carried inside frames retain their existing semantics.\n\nRefs #34.\n",
+      "body": "Require all events to omit the top-level `path_id` until the logging endpoint has both sent and received the `initial_max_path_id` transport parameter on this connection. During the exchange, `quic:parameters_set` can record the advertised value in `data.initial_max_path_id`. After this exchange, events identifying a specific 1-RTT packet carry its Path ID. [RFC 10069, Section 2](https://www.rfc-editor.org/rfc/rfc10069.html#section-2)\n\nPacket events for types other than 1-RTT (e.g., 0-RTT, Initial, Handshake, and Retry) MUST omit the field. The PATH_ABANDON example illustrates how the event header identifies the affected path at abandonment and the sending path when the frame is later transmitted.\n\nRefs #34.\n",
       "createdAt": "2026-11-25T05:06:15Z",
-      "updatedAt": "2026-11-25T15:16:37Z",
+      "updatedAt": "2026-12-01T08:13:01Z",
       "baseRepository": "huitema/qlog-multipath-extension",
       "baseRefName": "main",
       "baseRefOid": "d14974a35796378e0c9a5259c174f29d40aedba4",
       "headRepository": "huitema/qlog-multipath-extension",
       "headRefName": "define-path-id-for-1rtt-packet-events",
-      "headRefOid": "bb36ca8d8c922cd541fa63a0d1ff425c78e05a47",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
+      "headRefOid": "f41cca3584aff6070765e6bdf6bd95c65b8c30a5",
+      "closedAt": "2026-12-01T08:13:01Z",
+      "mergedAt": "2026-12-01T08:13:01Z",
+      "mergedBy": "Yanmei-Liu",
+      "mergeCommit": {
+        "oid": "cdcff59b43840ccb9e0b24c73da6d3aa5e0a4814"
+      },
+      "comments": [
+        {
+          "author": "Yanmei-Liu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "> This new text is better. It carries the right meaning, but we could be a little bit clearer. You are making the following points:\r\n> \r\n> 1. Not using the \"path_id\" declared in this extension before the extension has been negotiated. I think that applies to any event, the only exception being the logging of the transport parameter during the exchange.\r\n> 2. Not using the \"path_id\" when logging Initial, Handshake, Retry or negotiation packets.\r\n> 3. Adding the \"path_id\" to 1RTT packet events. (Should we define that? QLOG-QUIC does use \"packet events\" multiple times, but there is no actual definition. Maybe file an issue in the QLOQ-QUIC github.)\r\n> 4. For events other than packet events, add the \"path_id\" if it relates to a path, like for example migration_state_updated or the recovery events. Maybe refer to {{add-path-id}} instead of trying to list all events.\r\n\r\n\r\nThanks, Christian. I\u2019ve updated the draft to address points 1, 2, and 4. On point 3, the draft already requires events that identify a specific 1-RTT packet to include `path_id`. I agree that QLOG-QUIC would be the right place to define \u201cpacket event\u201d, since the term applies beyond the multipath extension. Does that work for you?",
+          "createdAt": "2026-12-01T07:07:25Z",
+          "updatedAt": "2026-12-01T07:07:25Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDOVzZa388AAAABaM0K4Q",
@@ -3126,6 +3143,59 @@
               "body": "That's questionable. Picoquic, for example, can decide to abandon a path, queue a frame for transmission, and later transmit that frame on a path that is available. The decision to abandon is purely a logical decision, independent of the transmission of the frame.",
               "createdAt": "2026-11-25T15:16:36Z",
               "updatedAt": "2026-11-25T15:16:37Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOVzZa388AAAABbRQtxA",
+          "commit": {
+            "abbreviatedOid": "084a5b5"
+          },
+          "author": "Yanmei-Liu",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-01T04:15:58Z",
+          "updatedAt": "2026-12-01T04:15:59Z",
+          "comments": [
+            {
+              "originalPosition": 29,
+              "body": "Thanks for the feedback. That makes sense. I\u2019ve updated the text to clarify how `path_id` is used. Would you like to take another look?",
+              "createdAt": "2026-12-01T04:15:58Z",
+              "updatedAt": "2026-12-01T04:15:59Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOVzZa388AAAABbRsfbw",
+          "commit": {
+            "abbreviatedOid": "f859211"
+          },
+          "author": "huitema",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "This new text is better. It carries the right meaning, but we could be a little bit clearer. You are making the following points:\n\n1. Not using the \"path_id\" declared in this extension before the extension has been negotiated. I think that applies to any event, the only exception being the logging of the transport parameter during the exchange.\n\n2. Not using the \"path_id\" when logging Initial, Handshake, Retry or negotiation packets.\n\n3. Adding the \"path_id\" to 1RTT packet events. (Should we define that? QLOG-QUIC does use \"packet events\" multiple times, but there is no actual definition. Maybe file an issue in the QLOQ-QUIC github.)\n\n4. For events other than packet events, add the \"path_id\" if it relates to a path, like for example migration_state_updated or the recovery events. Maybe refer to {{add-path-id}} instead of trying to list all events.\n\n",
+          "createdAt": "2026-12-01T05:05:16Z",
+          "updatedAt": "2026-12-01T05:05:16Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOVzZa388AAAABbS9-7A",
+          "commit": {
+            "abbreviatedOid": "e14cb61"
+          },
+          "author": "huitema",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "We are almost there. Just a minor suggestion!",
+          "createdAt": "2026-12-01T07:27:44Z",
+          "updatedAt": "2026-12-01T07:28:12Z",
+          "comments": [
+            {
+              "originalPosition": 16,
+              "body": "```suggestion\nAfter the support for multiple path is negotiated, packet events for 1 RTT\npackets MUST include the `path_id`.\nPacket events for types other than 1-RTT (e.g., 0-RTT, Initial,\n```",
+              "createdAt": "2026-12-01T07:27:44Z",
+              "updatedAt": "2026-12-01T07:28:12Z"
             }
           ]
         }
